@@ -1,9 +1,9 @@
-## Interface: 120007, 120100
+## Interface: 120107, 120200
 ## Title: Whispy
 ## Notes: Modern whisper windows with per-conversation history.
 ## Notes-deDE: Moderne Flüsterfenster mit Verlauf pro Unterhaltung.
 ## Author: NeonLazor
-## Version: 1.9
+## Version: 1.10
 ## SavedVariables: WhispyDB
 ## IconTexture: Interface\ICONS\INV_Letter_15
 ## DefaultState: Enabled

@@ -778,6 +778,15 @@ local function CreateWindow(key, info)
         self:ScrollToBottom()
     end
 
+    -- Re-flow only if the visible list width no longer matches the width
+    -- the bubbles were laid out for.
+    function win:SyncWidth()
+        local sfW = self.scrollFrame:GetWidth()
+        if sfW and sfW > 0 and math.abs(sfW - self.content:GetWidth()) > 0.5 then
+            self:Relayout()
+        end
+    end
+
     -- Re-flow all messages for the current window width (called on resize).
     function win:Relayout()
         ns.EndSelection(self)   -- bubbles move; the overlay would be stranded
@@ -798,6 +807,12 @@ local function CreateWindow(key, info)
     -- Becoming visible is what counts as "read" -- this covers every route a
     -- window can open by (alert, chat list, combat restore, /whispy <name>).
     win:SetScript("OnShow", function(self)
+        -- a hidden window (e.g. one docked into the tab host while closed)
+        -- never gets a resolved width, so its bubbles were laid out for the
+        -- stale creation width: re-flow now, and once more on the next frame
+        -- in case the rect only resolves after the show
+        self:SyncWidth()
+        C_Timer.After(0, function() if self:IsShown() then self:SyncWidth() end end)
         self:ScrollToBottom()
         ns.ClearUnread(self.key)
     end)

@@ -2,6 +2,14 @@
 
 All notable changes to Whispy are documented here.
 
+## [1.10] - 2026-12-13
+
+### Changed
+- **Ready for patch 12.2** — the TOC now declares the live 12.1.7 client and the 12.2.0 PTR (`120107, 120200`), so the addon loads without an "out of date" flag on either and keeps working the day 12.2 goes live. The old `120007`/`120100` numbers are dropped, since no client runs them any more. No code uses an API that 12.2.0 removes.
+
+### Fixed
+- A conversation that was docked into the tab host while closed no longer shows its bubbles squeezed to a stale width when you open it; the messages re-flow to the window's real width as it appears.
+
 ## [1.9] - 2026-09-07
 
 ### Fixed
